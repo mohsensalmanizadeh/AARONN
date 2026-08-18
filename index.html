@@ -4,50 +4,114 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AARONN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link rel="stylesheet" href="./src/output.css" />
-
   </head>
   <body class="bg-[#1A1A1A] overflow-x-hidden">
-    <section class="relative mt-14 w-full px-4 py-10 sm:px-6 overflow-visible">
-      <div class="flex flex-col items-center gap-7 overflow-visible">
-        <div class="relative overflow-visible">
-          <h1
-            class="relative z-10 w-[288px] text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-[704px] sm:text-[46px] md:text-[56px] lg:w-[900px] lg:text-[64px] xl:w-[1100px] xl:text-[72px]"
-          >
-            <!-- Mobile / Tablet -->
-            <span class="lg:hidden">
-              Adaptive Logo <br />
-              Design for Your <br />
-              Brand
-            </span>
+    <!-- Add Header -->
+    <header id="header" class="fixed top-0 w-full z-50 bg-[#1A1A1A]">
+      <div
+        class="flex justify-between items-center px-4 md:px-7 lg:w-[95%] lg:mx-auto"
+      >
+        <div
+          id="header-top"
+          class="flex flex-1 justify-between items-center py-8"
+        >
+          <img src="./public/image/Brand-logo.png" alt="Logo" />
 
-            <!-- Desktop -->
-            <span class="hidden whitespace-nowrap lg:inline">
-              Adaptive Logo
-
-              <span class="relative inline-block">
-                <img
-                  src="./image/Vector 8.svg"
-                  alt=""
-                  class="absolute left-1/2 top-1/2 z-[-1] h-[273px] w-[517px] -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] scale-[2.5] object-contain"
-                />
-                Design
-              </span>
-
-              <br />
-
-              for Your Brand
-            </span>
-          </h1>
+          <button id="menu-btn" class="md:hidden">
+            <i id="menu-icon" class="fa fa-bars text-[32px] text-white"></i>
+          </button>
         </div>
 
-        <button
-          class="flex h-[49px] w-[208px] items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 md:px-10 sm:text-base"
+        <nav
+          id="mobile-menu"
+          class="absolute top-full left-0 w-full bg-[#1A1A1A] max-h-0 overflow-hidden opacity-0 pointer-events-none transition-all duration-500 md:static md:w-auto md:max-h-none md:overflow-visible md:opacity-100 md:pointer-events-auto md:bg-transparent"
         >
-          <span>EXPLORE WORKS</span>
-          <span class="text-xl sm:text-2xl">→</span>
-        </button>
+          <ul
+            class="flex flex-col md:items-center md:flex-row gap-4 md:gap-6 lg:gap-11.5"
+          >
+            <li
+              class="border-y p-4 md:p-0 text-[#8D8D8D] font-bold border-white/5 md:border-none pb-4 md:pb-0!"
+            >
+              <a href="#" class="font-rubik">HOME</a>
+            </li>
+
+            <li
+              class="border-b border-white/5 text-[#8D8D8D] font-bold md:border-none pb-4 md:p-0"
+            >
+              <a href="#" class="px-4 md:p-0 font-rubik">ABOUT ME</a>
+            </li>
+
+            <li
+              class="border-b border-white/5 text-[#8D8D8D] font-bold md:border-none pb-4 md:p-0"
+            >
+              <a href="#" class="px-4 md:p-0 font-rubik">MY WORKS</a>
+            </li>
+
+            <li
+              class="border-b border-white/5 text-[#8D8D8D] md:text-white font-bold pb-5 md:p-0 md:bg-[#030304] md:px-5 lg:px-8.75 lg:py-3.75 md:py-2 md:border md:border-Greyscale-400 md:rounded-full md:cursor-pointer"
+            >
+              <a href="#" class="px-4 md:px-0 font-rubik">CONTACT</a>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </section>
+    </header>
+
+    <!-- Start Main -->
+    <main>
+      <section class="w-full px-4 py-10 sm:px-6 overflow-visible">
+        <div
+          class="flex min-h-screen flex-col justify-center items-center gap-7 overflow-visible"
+        >
+          <div class="relative overflow-visible">
+            <h1
+              class="relative z-10 w-[288px] text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-[704px] sm:text-[46px] md:text-[56px] lg:w-[900px] lg:text-[64px] xl:w-[1100px] xl:text-[72px]"
+            >
+              <!-- Mobile / Tablet -->
+              <span class="lg:hidden">
+                Adaptive Logo <br />
+                Design for Your <br />
+                Brand
+              </span>
+
+              <!-- Desktop -->
+              <span class="hidden whitespace-nowrap lg:inline">
+                Adaptive Logo
+
+                <span class="relative inline-block">
+                  <img
+                    src="./public/image/Vector 8.svg"
+                    alt=""
+                    class="absolute left-1/2 top-1/2 z-[-1] h-[273px] w-[517px] -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] scale-[2.5] object-contain"
+                  />
+                  Design
+                </span>
+
+                <br />
+
+                for Your Brand
+              </span>
+            </h1>
+          </div>
+
+          <button
+            class="flex h-[49px] w-[208px] items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 md:px-10 sm:text-base"
+          >
+            <span>EXPLORE WORKS</span>
+            <span class="text-xl sm:text-2xl">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./src/script.js"></script>
   </body>
 </html>
