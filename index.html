@@ -23,7 +23,9 @@
           id="header-top"
           class="flex flex-1 justify-between items-center py-8"
         >
-          <img src="./public/image/Brand-logo.png" alt="Logo" />
+          <div id="logo">
+            <img src="./public/image/Brand-logo.png" alt="Logo" />
+          </div>
 
           <button id="menu-btn" class="md:hidden">
             <i id="menu-icon" class="fa fa-bars text-[32px] text-white"></i>
@@ -76,7 +78,7 @@
               class="relative z-10 w-[288px] text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-[704px] sm:text-[46px] md:text-[56px] lg:w-[900px] lg:text-[64px] xl:w-[1100px] xl:text-[72px]"
             >
               <!-- Mobile / Tablet -->
-              <span class="lg:hidden">
+              <span id="hero-title" class="lg:hidden">
                 Adaptive Logo <br />
                 Design for Your <br />
                 Brand
