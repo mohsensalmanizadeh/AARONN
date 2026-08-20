@@ -1,0 +1,38 @@
+/* custom overrides to keep shape1 aligned with userimage for small-to-medium viewports */
+.userimage-wrap {
+  position: relative;
+}
+
+/* Ensure userimage is block-centered */
+.userimage-wrap img[alt="userimage"] {
+  display: block;
+  margin-inline: auto;
+}
+
+/* Default shape adjustments (will override utility classes for targeted widths) */
+.userimage-wrap .shape1 {
+  position: absolute;
+  right: 6%;
+  bottom: -5%;
+  width: 3rem; /* ~48px */
+  height: auto;
+  pointer-events: none;
+}
+
+/* Only apply these overrides for viewports between 320px and 1023px */
+@media (min-width: 320px) and (max-width: 1023px) {
+  .userimage-wrap .shape1 {
+    right: 6%;
+    bottom: -6%;
+    width: 3.25rem;
+  }
+}
+
+/* For very small phones, slightly tweak */
+@media (max-width: 375px) {
+  .userimage-wrap .shape1 {
+    right: 5%;
+    bottom: -4%;
+    width: 2.75rem;
+  }
+}

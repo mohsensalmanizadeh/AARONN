@@ -47,6 +47,8 @@
 
 @theme {
   --breakpoint-sl: 320px;
+  --breakpoint-xlarg: 510px;
+  --breakpoint-1xl: 1400px;
 
   --font-syne: "syne", sans-serif;
   --font-rubik: "rubik", sans-serif;
