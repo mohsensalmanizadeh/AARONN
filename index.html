@@ -13,78 +13,75 @@
     />
     <link rel="stylesheet" href="./src/output.css" />
   </head>
-  <body class="bg-[#1A1A1A] overflow-x-hidden">
-    <!-- Add Header -->
-    <header id="header" class="fixed top-0 w-full z-50 bg-[#1A1A1A]">
+
+  <body class="bg-[#1A1A1A] overflow-x-hidden text-white">
+    <header id="header" class="fixed top-0 z-50 w-full bg-[#1A1A1A]">
       <div
-        class="flex justify-between items-center px-4 md:px-7 lg:w-[95%] lg:mx-auto"
+        class="flex items-center justify-between px-4 md:px-7 lg:mx-auto lg:w-[95%]"
       >
         <div
           id="header-top"
-          class="flex flex-1 justify-between items-center py-8"
+          class="flex flex-1 items-center justify-between py-8"
         >
           <div id="logo">
             <img src="./public/image/Brand-logo.png" alt="Logo" />
           </div>
 
-          <button id="menu-btn" class="md:hidden">
+          <button id="menu-btn" class="md:hidden" aria-label="Toggle menu">
             <i id="menu-icon" class="fa fa-bars text-[32px] text-white"></i>
           </button>
         </div>
 
         <nav
           id="mobile-menu"
-          class="absolute top-full left-0 w-full bg-[#1A1A1A] max-h-0 overflow-hidden opacity-0 pointer-events-none transition-all duration-500 md:static md:w-auto md:max-h-none md:overflow-visible md:opacity-100 md:pointer-events-auto md:bg-transparent"
+          class="pointer-events-none absolute left-0 top-full w-full max-h-0 overflow-hidden bg-[#1A1A1A] opacity-0 transition-all duration-500 md:static md:w-auto md:max-h-none md:overflow-visible md:opacity-100 md:pointer-events-auto md:bg-transparent"
         >
           <ul
-            class="flex flex-col md:items-center md:flex-row gap-4 md:gap-6 lg:gap-11.5"
+            class="flex flex-col gap-4 md:flex-row md:items-center md:gap-6 lg:gap-11.5"
           >
             <li
-              class="border-y p-4 md:p-0 text-[#8D8D8D] font-bold border-white/5 md:border-none pb-4 md:pb-0!"
+              class="border-y border-white/5 p-4 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0 md:pb-0"
             >
               <a href="#" class="font-rubik">HOME</a>
             </li>
 
             <li
-              class="border-b border-white/5 text-[#8D8D8D] font-bold md:border-none pb-4 md:p-0"
+              class="border-b border-white/5 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0"
             >
-              <a href="#" class="px-4 md:p-0 font-rubik">ABOUT ME</a>
+              <a href="#" class="px-4 font-rubik md:p-0">ABOUT ME</a>
             </li>
 
             <li
-              class="border-b border-white/5 text-[#8D8D8D] font-bold md:border-none pb-4 md:p-0"
+              class="border-b border-white/5 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0"
             >
-              <a href="#" class="px-4 md:p-0 font-rubik">MY WORKS</a>
+              <a href="#" class="px-4 font-rubik md:p-0">MY WORKS</a>
             </li>
 
             <li
-              class="border-b border-white/5 text-[#8D8D8D] md:text-white font-bold pb-5 md:p-0 md:bg-[#030304] md:px-5 lg:px-8.75 lg:py-3.75 md:py-2 md:border md:border-Greyscale-400 md:rounded-full md:cursor-pointer"
+              class="border-b border-white/5 pb-5 text-[#8D8D8D] font-bold md:border md:border-Greyscale-400 md:bg-[#030304] md:p-0 md:py-2 md:px-5 md:rounded-full md:text-white lg:px-8.75 lg:py-3.75"
             >
-              <a href="#" class="px-4 md:px-0 font-rubik">CONTACT</a>
+              <a href="#" class="px-4 font-rubik md:px-0">CONTACT</a>
             </li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <!-- Start Main -->
     <main>
-      <section class="w-full px-4 py-10 sm:px-6 overflow-visible">
+      <section class="w-full overflow-visible px-4 py-10 sm:px-6">
         <div
-          class="flex mt-24 lg:min-h-screen flex-col justify-center items-center gap-7 overflow-visible"
+          class="mt-24 flex flex-col items-center justify-center gap-7 overflow-visible lg:min-h-screen"
         >
           <div class="relative overflow-visible">
             <h1
               class="relative z-10 w-[288px] text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-[704px] sm:text-[46px] md:text-[56px] lg:w-[900px] lg:text-[64px] xl:w-[1100px] xl:text-[72px]"
             >
-              <!-- Mobile / Tablet -->
               <span id="hero-title" class="lg:hidden">
                 Adaptive Logo <br />
                 Design for Your <br />
                 Brand
               </span>
 
-              <!-- Desktop -->
               <span class="hidden whitespace-nowrap lg:inline">
                 Adaptive Logo
 
@@ -105,7 +102,7 @@
           </div>
 
           <button
-            class="flex h-[49px] w-[208px] items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 md:px-10 sm:text-base"
+            class="flex h-[49px] w-[208px] items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 sm:text-base md:px-10"
           >
             <span>EXPLORE WORKS</span>
             <span class="text-xl sm:text-2xl">→</span>
@@ -113,88 +110,68 @@
         </div>
       </section>
 
-
-      <!-- Section About Me -->
-
       <section
-        class="md:flex md:flex-row-reverse md:items-start mt-10 w-[95%] mx-auto lg:items-center"
+        class="mx-auto mt-10 w-[95%] md:flex md:flex-row-reverse md:items-start lg:items-center"
       >
-        <!-- Image -->
-        <div class="mb-20 px-4 basis-1/2">
+        <div class="mb-20 basis-1/2 px-4">
           <div
             class="relative mx-auto w-full max-w-[700px] overflow-hidden lg:overflow-visible"
           >
-            <!-- Main Image -->
             <img
-<<<<<<< HEAD
-            id="image"
-=======
->>>>>>> origin/main
               src="./public/image/userimage.png"
               alt="userimage"
-              class="block w-full h-auto lg:w-[1200px] h-[300px]"
+              class="block h-[300px] w-full h-auto lg:w-[1200px]"
             />
-            <!-- shape 1 -->
+
             <img
               src="./public/image/Pasted image (3).png"
               alt="Shape"
-              class="hidden lg:block absolute -top-5 xl:right-5 right-0 w-30"
+              class="absolute -top-5 right-0 hidden w-30 lg:block xl:right-5"
             />
-            <!-- Shape 2 -->
+
             <img
               src="./public/image/Shape1.png"
               alt="Shape"
-              class="absolute -right-3 lg:-left-5 lg:bottom-0 xl:bottom-7 -bottom-12 w-12 h-auto"
+              class="absolute -bottom-12 -right-3 h-auto w-12 lg:-bottom-0 lg:-left-5 xl:bottom-7"
             />
           </div>
         </div>
 
-        <!-- Text -->
-        <div class="text-white pb-10 px-4 xlarg:px-10 basis-1/2">
+        <div class="basis-1/2 px-4 pb-10 text-white xlarg:px-10">
           <h2
-<<<<<<< HEAD
-          id="about"
-=======
->>>>>>> origin/main
-            class="font-bold text-[22px] md:text-[34px] lg:leading-[50px] lg:text-[44px] mb-4 md:mb-6 1xl:w-120 font-syne"
+            id="about"
+            class="mb-4 font-syne text-[22px] font-bold md:mb-6 md:text-[34px] lg:text-[44px] lg:leading-[50px]"
           >
             Let's get know about me closer
           </h2>
 
           <p
-<<<<<<< HEAD
-          id="description"
-=======
->>>>>>> origin/main
-            class="font-normal text-[14px] lg:text-[18px] lg:leading-[30px] lg:mb-20 md:text-[15.36px] font-rubik text-[#A8A8A8] leading-[22.8px] 2xl:w-150 md:leading-[25px] mb-6 md:mb-8"
+            id="description"
+            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#A8A8A8] md:mb-8 md:text-[15.36px] md:leading-[25px] lg:mb-20 lg:text-[18px] lg:leading-[30px] 2xl:w-150"
           >
             Aaronn is a New York-based visual designer focusing on branding and
             visual identity. Her portfolio showcases her wide range of work,
             spanning books, posters and web design.
           </p>
 
-          <!-- Button -->
-          <a href="#" class="bg-brand px-6.75 py-3.75 rounded-full">
+          <a href="#" class="bg-brand rounded-full px-6.75 py-3.75">
             Discover More About Me
           </a>
         </div>
       </section>
 
-
-            <!-- Add Cards -->
       <section
-        class="w-full pt-12 pr-4 pl-4 md:pt-16 md:pb-16 md:pr-8 md:pl-8 lg:pt-16 lg:pb-16 lg:px-16"
+        class="w-full pt-12 pl-4 pr-4 md:pb-16 md:pl-8 md:pr-8 md:pt-16 lg:px-16 lg:pb-16 lg:pt-16"
       >
         <div class="relative flex justify-center">
-
           <img
             src="./public/image/Vector 7.svg"
             alt=""
-            class="absolute pointer-events-none w-[300px] h-[300px] lg:w-[400px] lg:h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-70"
+            class="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 opacity-70 lg:h-[400px] lg:w-[400px]"
           />
 
           <h2
-            class="font-bold font-['Syne'] text-center text-white text-2xl md:text-4xl md:leading-tight lg:text-[64px] lg:leading-[100%] relative z-10"
+            class="relative z-10 text-center font-['Syne'] text-2xl font-bold text-white md:text-4xl md:leading-tight lg:text-[64px] lg:leading-[100%]"
           >
             My Projects Highlight
           </h2>
@@ -202,45 +179,36 @@
 
         <div class="flex justify-center">
           <button
-            class="font-bold font-['Rubik'] py-3 px-8 md:px-8 md:py-4 text-sm md:text-base border border-[#FF9142] rounded-4xl text-white leading-none hover:bg-[#FF9142] hover:text-white transition-all duration-300 mt-3.5 md:mt-5 lg:mt-6 lg:py-2.5 lg:px-6 lg:text-sm lg:rounded-4xl"
+            class="mt-3.5 rounded-4xl border border-[#FF9142] px-8 py-3 text-sm font-bold text-white leading-none transition-all duration-300 hover:bg-[#FF9142] hover:text-white md:mt-5 md:px-8 md:py-4 md:text-base lg:mt-6 lg:px-6 lg:py-2.5 lg:text-sm"
           >
             Explore More
           </button>
         </div>
 
         <div
-          class="w-full mt-7 pt-10 lg:mt-10 lg:pt-12 lg:max-w-[1200px] lg:mx-auto"
+          class="mt-7 w-full pt-10 lg:mx-auto lg:mt-10 lg:max-w-[1200px] lg:pt-12"
         >
           <div
-            class="grid grid-cols-1 gap-6 justify-items-center md:grid-cols-2 md:justify-items-stretch lg:grid-cols-2 lg:gap-x-8 lg:gap-y-10 lg:justify-items-center"
+            class="grid grid-cols-1 justify-items-center gap-6 md:grid-cols-2 md:justify-items-stretch lg:grid-cols-2 lg:gap-x-8 lg:gap-y-10 lg:justify-items-center"
           >
-            <!-- کارت ۱ -->
             <div
-              class="rounded-2xl overflow-hidden bg-[#2A2A2A] w-full max-w-[287px] md:max-w-none lg:max-w-[560px] lg:bg-transparent lg:rounded-none"
+              class="w-full max-w-[287px] overflow-hidden rounded-2xl bg-[#2A2A2A] md:max-w-none lg:max-w-[560px] lg:rounded-none lg:bg-transparent"
             >
               <img
                 src="./public/image/card-1.png"
                 alt="card-1"
-<<<<<<< HEAD
-                class="w-full lg:rounded-2xl card"
-=======
                 class="w-full lg:rounded-2xl"
->>>>>>> origin/main
               />
 
-              <div class="p-5 lg:p-0 lg:mt-4">
+              <div class="p-5 lg:mt-4 lg:p-0">
                 <div
-<<<<<<< HEAD
-                  class="font-['Syne'] font-bold text-white leading-tight whitespace-nowrap lg:text-xl title"
-=======
-                  class="font-['Syne'] font-bold text-white leading-tight whitespace-nowrap lg:text-xl"
->>>>>>> origin/main
+                  class="whitespace-nowrap font-['Syne'] text-xl font-bold leading-tight text-white"
                 >
                   Brand Journey Improvements
                 </div>
 
                 <div
-                  class="font-['Syne'] text-white/70 text-sm leading-relaxed w-full pt-4 flex flex-col gap-2 lg:text-xs lg:leading-relaxed lg:pt-2 lg:gap-1"
+                  class="flex w-full flex-col gap-2 pt-4 font-['Syne'] text-sm leading-relaxed text-white/70 lg:gap-1 lg:pt-2 lg:text-xs lg:leading-relaxed"
                 >
                   <div class="flex gap-4 lg:gap-2">
                     <span class="text-[#606060]">Client:</span> Organic
@@ -253,38 +221,29 @@
               </div>
             </div>
 
-            <!-- کارت ۲ -->
             <div
-              class="rounded-2xl overflow-hidden bg-[#2A2A2A] w-full max-w-[287px] md:max-w-none lg:max-w-[560px] lg:bg-transparent lg:rounded-none"
+              class="w-full max-w-[287px] overflow-hidden rounded-2xl bg-[#2A2A2A] md:max-w-none lg:max-w-[560px] lg:rounded-none lg:bg-transparent"
             >
               <img
                 src="./public/image/card-2.png"
                 alt="card-2"
-<<<<<<< HEAD
-                class="w-full lg:rounded-2xl card"
-=======
                 class="w-full lg:rounded-2xl"
->>>>>>> origin/main
               />
 
-              <div class="p-5 lg:p-0 lg:mt-4">
+              <div class="p-5 lg:mt-4 lg:p-0">
                 <div
-<<<<<<< HEAD
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl title"
-=======
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl"
->>>>>>> origin/main
+                  class="flex items-center gap-4 whitespace-nowrap font-['Syne'] text-xl font-bold leading-tight text-white"
                 >
                   NFT Glimps
                   <img
                     src="./public/image/border.png"
                     alt="border"
-                    class="shrink-0 w-8"
+                    class="w-8 shrink-0"
                   />
                 </div>
 
                 <div
-                  class="font-['Syne'] text-white/70 text-sm leading-relaxed w-full pt-4 flex flex-col gap-2 lg:text-xs lg:leading-relaxed lg:pt-2 lg:gap-1"
+                  class="flex w-full flex-col gap-2 pt-4 font-['Syne'] text-sm leading-relaxed text-white/70 lg:gap-1 lg:pt-2 lg:text-xs lg:leading-relaxed"
                 >
                   <div class="flex gap-4 lg:gap-2">
                     <span class="text-[#606060]">Client:</span> Rumanda
@@ -296,38 +255,29 @@
               </div>
             </div>
 
-            <!-- کارت ۳ -->
             <div
-              class="rounded-2xl overflow-hidden bg-[#2A2A2A] w-full max-w-[287px] md:max-w-none lg:max-w-[560px] lg:bg-transparent lg:rounded-none"
+              class="w-full max-w-[287px] overflow-hidden rounded-2xl bg-[#2A2A2A] md:max-w-none lg:max-w-[560px] lg:rounded-none lg:bg-transparent"
             >
               <img
                 src="./public/image/card-3.png"
                 alt="card-3"
-<<<<<<< HEAD
-                class="w-full lg:rounded-2xl card"
-=======
                 class="w-full lg:rounded-2xl"
->>>>>>> origin/main
               />
 
-              <div class="p-5 lg:p-0 lg:mt-4">
+              <div class="p-5 lg:mt-4 lg:p-0">
                 <div
-<<<<<<< HEAD
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl title"
-=======
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl"
->>>>>>> origin/main
+                  class="flex items-center gap-4 whitespace-nowrap font-['Syne'] text-xl font-bold leading-tight text-white"
                 >
                   Brand Grouping
                   <img
                     src="./public/image/border.png"
                     alt="border"
-                    class="shrink-0 w-8"
+                    class="w-8 shrink-0"
                   />
                 </div>
 
                 <div
-                  class="font-['Syne'] text-white/70 text-sm leading-relaxed w-full pt-4 flex flex-col gap-2 lg:text-xs lg:leading-relaxed lg:pt-2 lg:gap-1"
+                  class="flex w-full flex-col gap-2 pt-4 font-['Syne'] text-sm leading-relaxed text-white/70 lg:gap-1 lg:pt-2 lg:text-xs lg:leading-relaxed"
                 >
                   <div class="flex gap-4 lg:gap-2">
                     <span class="text-[#606060]">Client:</span> FR
@@ -340,38 +290,29 @@
               </div>
             </div>
 
-            <!-- کارت ۴ -->
             <div
-              class="rounded-2xl overflow-hidden bg-[#2A2A2A] w-full max-w-[287px] md:max-w-none lg:max-w-[560px] lg:bg-transparent lg:rounded-none"
+              class="w-full max-w-[287px] overflow-hidden rounded-2xl bg-[#2A2A2A] md:max-w-none lg:max-w-[560px] lg:rounded-none lg:bg-transparent"
             >
               <img
                 src="./public/image/card-4.png"
                 alt="card-4"
-<<<<<<< HEAD
-                class="w-full lg:rounded-2xl card"
-=======
                 class="w-full lg:rounded-2xl"
->>>>>>> origin/main
               />
 
-              <div class="p-5 lg:p-0 lg:mt-4">
+              <div class="p-5 lg:mt-4 lg:p-0">
                 <div
-<<<<<<< HEAD
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl title"
-=======
-                  class="font-['Syne'] font-bold text-white leading-tight flex items-center gap-4 whitespace-nowrap lg:text-xl"
->>>>>>> origin/main
+                  class="flex items-center gap-4 whitespace-nowrap font-['Syne'] text-xl font-bold leading-tight text-white"
                 >
                   Brand Suggestions
                   <img
                     src="./public/image/border.png"
                     alt="border"
-                    class="shrink-0 w-8"
+                    class="w-8 shrink-0"
                   />
                 </div>
 
                 <div
-                  class="font-['Syne'] text-white/70 text-sm leading-relaxed w-full pt-4 flex flex-col gap-2 lg:text-xs lg:leading-relaxed lg:pt-2 lg:gap-1"
+                  class="flex w-full flex-col gap-2 pt-4 font-['Syne'] text-sm leading-relaxed text-white/70 lg:gap-1 lg:pt-2 lg:text-xs lg:leading-relaxed"
                 >
                   <div class="flex gap-4 lg:gap-2">
                     <span class="text-[#606060]">Client:</span> T3d
@@ -384,8 +325,49 @@
             </div>
           </div>
         </div>
+      </section>
 
-        
+      <section
+        class="mx-auto w-[95%] lg:flex lg:items-center lg:justify-between"
+      >
+        <div
+          class="mt-15 px-4 text-white lg:basis-1/1 2xl:basis-11/12 2xl:px-15"
+        >
+          <h2
+            class="mb-7 font-bold font-syne text-[32px] md:text-[46px] lg:text-[64px]"
+          >
+            Testimonial
+          </h2>
+
+          <p
+            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#949494] md:text-[15.36px] md:leading-[25px] lg:text-[18px]"
+          >
+            “Aaronn was fantastic to work with from start to finish. We were
+            looking for a simple, stand-out logo and he delivered. I tried
+            designing the logo myself thinking I wouldn’t need to pay the money
+            for a professional graphic designer but I was very wrong. Working
+            with Aaronn was worth every penny and was surprisingly affordable! I
+            remember him saying simplicity is key to a successful logo and boy
+            he was right. I can’t thank Aaronn enough for his effort and
+            professionalism. I would recommend him to anyone looking for a
+            design!”
+          </p>
+
+          <p
+            class="mb-6 font-syne text-[16px] font-bold leading-6 md:text-[19.2px] md:leading-7 lg:text-[24px]"
+          >
+            -Martin lee
+          </p>
+        </div>
+
+        <div class="hidden lg:block lg:basis-1/5">
+          <p
+            class="font-extrabold font-syne text-[288px] text-transparent [-webkit-text-stroke:2px_#ff9143]"
+          >
+            “
+          </p>
+        </div>
+      </section>
     </main>
 
     <script src="./src/script.js"></script>

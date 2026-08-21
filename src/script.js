@@ -9,11 +9,7 @@ if (menuBtn) {
 }
 
 function toggleMenu() {
-<<<<<<< HEAD
-  if (!menu || !menuIcon) return;
-=======
   if (!menu || !menuIcon) return; 
->>>>>>> origin/main
 
   menu.classList.toggle("max-h-0");
   menu.classList.toggle("opacity-0");
@@ -33,17 +29,12 @@ async function loadProfile() {
     const res = await fetch("http://localhost:8000/accouonts/api/v1/profile/");
 
     if (!res.ok) {
-<<<<<<< HEAD
       errorMessage.textContent = Error;
-=======
-      throw new Error(`Request failed with status ${res.status}`);
->>>>>>> origin/main
     }
 
     const result = await res.json();
     console.log(result);
 
-<<<<<<< HEAD
     const logoImage = document.getElementById("logo-img");
     logoImage.src = result.logo;
 
@@ -66,13 +57,6 @@ async function loadProfile() {
       const title = document.querySelector(".title");
       title.textContent = `${result[i].first_name}${result[i].last_name}`;
     }
-=======
-    const logo = document.getElementById("logo");
-    logo.textContent = `${result.first_name}${result.last_name}`;
-
-    const heroTitle = document.getElementById("hero-title");
-    heroTitle.textContent = result.description;
->>>>>>> origin/main
   } catch (err) {
     console.log(err);
   }
