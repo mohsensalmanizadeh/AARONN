@@ -9,7 +9,7 @@ if (menuBtn) {
 }
 
 function toggleMenu() {
-  if (!menu || !menuIcon) return; 
+  if (!menu || !menuIcon) return;
 
   menu.classList.toggle("max-h-0");
   menu.classList.toggle("opacity-0");
@@ -29,7 +29,7 @@ async function loadProfile() {
     const res = await fetch("http://localhost:8000/accouonts/api/v1/profile/");
 
     if (!res.ok) {
-      errorMessage.textContent = Error;
+      console.error(Error);
     }
 
     const result = await res.json();
