@@ -57,6 +57,12 @@ async function loadProfile() {
       const title = document.querySelector(".title");
       title.textContent = `${result[i].first_name}${result[i].last_name}`;
     }
+
+    const name = document.getElementById("name");
+    name.textContent = `${result.first_name}${result.last_name}`;
+
+    const text = document.getElementById("text");
+    text.textContent = `${result.description}`;
   } catch (err) {
     console.log(err);
   }
