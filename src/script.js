@@ -26,7 +26,9 @@ function toggleMenu() {
 // api
 async function loadProfile() {
   try {
-    const res = await fetch("http://localhost:8000/accouonts/api/v1/profile/");
+    const res = await fetch(
+      "http://localhost:8000/accouonts/api/v1/portfolio-settings/",
+    );
 
     if (!res.ok) {
       console.error(Error);
@@ -35,11 +37,15 @@ async function loadProfile() {
     const result = await res.json();
     console.log(result);
 
-    const logoImage = document.getElementById("logo-img");
-    logoImage.src = result.logo;
+    const portfolio = result;
+    const logo = document.getElementById("logo");
+    logo.textContent = portfolio.site_title;
 
-    const heroTitle = document.getElementById("hero-title");
-    heroTitle.textContent = result.description;
+    const owenerName = document.getElementById("owener-name");
+    name.textContent = portfolio.owner_name;
+
+    const profession = document.getElementById("profession");
+    profession.textContent = portfolio.profession;
 
     const image = document.getElementById("image");
     image.src = result.image;
