@@ -70,3 +70,9 @@
   --color-Greyscale-100: #f4eaec;
   --color-Greyscale-50: #f9f0f1;
 }
+
+@layer components {
+  .action {
+    @apply font-syne font-bold text-[16px];
+  }
+}
