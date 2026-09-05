@@ -1,27 +1,18 @@
-// Menu
-const menuBtn = document.getElementById("menu-btn");
-const menu = document.getElementById("mobile-menu");
-const menuIcon = document.getElementById("menu-icon");
-const header = document.getElementById("header");
+// mobileMenu and Header
 
-if (menuBtn) {
-  menuBtn.addEventListener("click", toggleMenu);
-}
+console.log("SCRIPT WORKING");
+import {
+  createHeader,
+  initHeaderMenu
+} from "./header.js";
 
-function toggleMenu() {
-  if (!menu || !menuIcon) return;
+document.addEventListener("DOMContentLoaded", () => {
+  const header = createHeader();
 
-  menu.classList.toggle("max-h-0");
-  menu.classList.toggle("opacity-0");
-  menu.classList.toggle("pointer-events-none");
+  document.body.prepend(header);
 
-  menu.classList.toggle("max-h-[500px]");
-  menu.classList.toggle("opacity-100");
-  menu.classList.toggle("pointer-events-auto");
-
-  menuIcon.classList.toggle("fa-bars");
-  menuIcon.classList.toggle("fa-xmark");
-}
+  initHeaderMenu();
+});
 
 // api
 async function loadProfile() {
@@ -74,3 +65,10 @@ async function loadProfile() {
   }
 }
 loadProfile();
+
+
+
+// render footer
+import { renderFooter } from "./footer.js";
+const footer=document.querySelector("#footer");
+footer.innerHTML= renderFooter();
