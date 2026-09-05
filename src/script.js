@@ -1,10 +1,7 @@
 // mobileMenu and Header
 
 console.log("SCRIPT WORKING");
-import {
-  createHeader,
-  initHeaderMenu
-} from "./header.js";
+import { createHeader, initHeaderMenu } from "./header.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const header = createHeader();
@@ -14,61 +11,63 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderMenu();
 });
 
-// api
-async function loadProfile() {
+// get cards with api
+const container = document.querySelector(".cards-container");
+async function getCards() {
   try {
-    const res = await fetch(
-      "http://localhost:8000/accouonts/api/v1/portfolio-settings/",
-    );
+    const res = await fetch("http://127.0.0.1:8000/api/projects/");
 
     if (!res.ok) {
-      console.error(Error);
+      throw new Error("API error");
     }
 
     const result = await res.json();
     console.log(result);
 
-    const portfolio = result;
-    const logo = document.getElementById("logo");
-    logo.textContent = portfolio.site_title;
+    for (let i = 0; i < result.length; i++) {
+      container.innerHTML += `
+        <div class="group">
+          <div class="overflow-hidden rounded-[20px]">
+            <img
+              src="${result[i].image}"
+              alt="${result[i].title}"
+              class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
+          </div>
 
-    const owenerName = document.getElementById("owener-name");
-    name.textContent = portfolio.owner_name;
+          <div class="flex items-center justify-between mt-5">
+            <h3 class="text-xl md:text-2xl font-semibold text-white">
+              ${result[i].title}
+            </h3>
 
-    const profession = document.getElementById("profession");
-    profession.textContent = portfolio.profession;
+            <div class="w-10 h-10 rounded-full border border-white
+              flex items-center justify-center
+              transition duration-300
+               group-hover:bg-white group-hover:text-black">
+                    →
+            </div>
+          </div>
 
-    const image = document.getElementById("image");
-    image.src = result.image;
+          <div class="mt-4 space-y-2 text-gray-400 text-sm">
+            <p>
+              span class="text-white font-medium">Client:</span>
+              ${result[i].client}
+            </p>
 
-    const about = document.getElementById("about");
-    about.textContent = `${result.first_name}${result.last_name}`;
-
-    const desc = document.getElementById("description");
-    desc.textContent = result.description;
-
-    const card = document.querySelector(".card");
-    for (let i = 0; i < result.lenght; i++) {
-      card.src = `${result[i].image}`;
-
-      const title = document.querySelector(".title");
-      title.textContent = `${result[i].first_name}${result[i].last_name}`;
+            <p>
+              <span class="text-white font-medium">Work:</span>
+              ${result[i].work}
+            </p>
+          </div>
+        </div>`;
     }
-
-    const name = document.getElementById("name");
-    name.textContent = `${result.first_name}${result.last_name}`;
-
-    const text = document.getElementById("text");
-    text.textContent = `${result.description}`;
   } catch (err) {
     console.log(err);
+    container.innerHTML = `<p> API error </p>`;
   }
 }
-loadProfile();
-
-
+getCards();
 
 // render footer
 import { renderFooter } from "./footer.js";
-const footer=document.querySelector("#footer");
-footer.innerHTML= renderFooter();
+const footer = document.querySelector("#footer");
+footer.innerHTML = renderFooter();
