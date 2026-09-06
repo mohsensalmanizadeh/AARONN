@@ -14,6 +14,7 @@ export function createHeader(){
 
         <div id="logo">
           <img
+          id="logo-img"
             src="./public/image/Brand-logo.png"
             alt="Logo"
           />

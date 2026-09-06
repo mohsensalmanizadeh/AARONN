@@ -1,17 +1,33 @@
-
+console.log("SCRIPT WORKING");
 
 // mobileMenu and Header
-
-console.log("SCRIPT WORKING");
 import { createHeader, initHeaderMenu } from "./header.js";
-
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () =>{
   const header = createHeader();
-
   document.body.prepend(header);
-
   initHeaderMenu();
+  try{
+    const response = await fetch("http://127.0.0.1:8000/api/site-data/site-settings/");
+
+    if (!response.ok){
+      throw new Error("Error in API");
+    }
+
+    const data = await response.json();
+    console.log(data);
+
+
+    if (data.logo){
+      const logo = document.querySelector("#logo img");
+      logo.src = data.logo;
+    }
+    
+  }
+  catch (error){
+    console.error("API Error:" , error);
+  }
 });
+
 
 // get cards with api
 const container = document.querySelector(".cards-container");
