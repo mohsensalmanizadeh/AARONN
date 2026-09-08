@@ -1,5 +1,5 @@
-export function renderFooter(){
-return`
+export function renderFooter() {
+  return `
 <footer class="mt-14 bg-[#131313] px-4 py-10">
       <div class="w-[95%] mx-auto">
 
@@ -10,6 +10,7 @@ return`
           </h3>
 
           <a
+          id="footer-email"
             href="mailto:info@aaronn.com"
             class="font-syne text-[24px] md:text-[38px] underline"
           >
@@ -21,7 +22,7 @@ return`
         <div class="lg:flex lg:items-start lg:justify-between mt-10">
 
           <!-- Logo -->
-          <div class="hidden lg:block">
+          <div class="hidden lg:block footer-logo" >
             <img
               src="./public/image/Brand-logo.png"
               alt="Logo"
@@ -30,43 +31,42 @@ return`
           </div>
 
           <!-- Address -->
-          <div
-            class="flex flex-col md:flex-row lg:flex-col
+          <div 
+            class=" flex flex-col md:flex-row lg:flex-col
             items-center justify-center md:items-center
             gap-2 md:gap-10 lg:gap-2 mt-4 lg:mt-0"
           >
-            <p class="action">Street Avenue 21, CA</p>
+            <p class="action Address">Street Avenue 21, CA</p>
             <p class="action">0-8-00-888-000</p>
             <p class="action lg:hidden">+9 0283353</p>
           </div>
 
           <!-- Phone + Social -->
           <div class="hidden lg:flex flex-col items-center">
-            <p class="action">+9 0283353</p>
+            <p class="action phone-number">+9 0283353</p>
 
             <div class="flex items-center justify-center gap-2 mt-4">
 
-              <a href="#">
-                <img
-                  src="./public/icon/facebook.png"
-                  alt="Facebook"
-                />
-              </a>
+             <a href="#" class="footer-social" data-social="facebook">
+               <img
+                     src="./public/icon/facebook.png"
+                       alt="Facebook"
+    />
+  </a>
 
-              <a href="#">
-                <img
-                  src="./public/icon/Twitter.png"
-                  alt="Twitter"
-                />
-              </a>
+  <a href="#" class="footer-social" data-social="twitter">
+    <img
+      src="./public/icon/Twitter.png"
+      alt="Twitter"
+    />
+  </a>
 
-              <a href="#">
-                <img
-                  src="./public/icon/instagram.png"
-                  alt="Instagram"
-                />
-              </a>
-
+  <a href="#" class="footer-social" data-social="instagram">
+    <img
+      src="./public/icon/instagram.png"
+      alt="Instagram"
+    />
+  </a>
             </div>
           </div>
 
@@ -75,35 +75,35 @@ return`
         <!-- Social media mobile -->
         <div class="flex lg:hidden items-center justify-center gap-2 mt-10">
 
-          <a href="#">
-            <img
-              src="./public/icon/facebook.png"
-              alt="Facebook"
-            />
-          </a>
+         
+             <a href="#" class="footer-social" data-social="facebook">
+               <img
+                     src="./public/icon/facebook.png"
+                       alt="Facebook"
+    />
+  </a>
 
-          <a href="#">
-            <img
-              src="./public/icon/Twitter.png"
-              alt="Twitter"
-            />
-          </a>
+  <a href="#" class="footer-social" data-social="twitter">
+    <img
+      src="./public/icon/Twitter.png"
+      alt="Twitter"
+    />
+  </a>
 
-          <a href="#">
-            <img
-              src="./public/icon/instagram.png"
-              alt="Instagram"
-            />
-          </a>
-
+  <a href="#" class="footer-social" data-social="instagram">
+    <img
+      src="./public/icon/instagram.png"
+      alt="Instagram"
+    />
+  </a>
         </div>
 
       </div>
 
       <!-- Copyright -->
-      <div class="text-center mt-10 border-t border-gray-400">
+      <div class="text-center mt-10 border-t border-gray-400 footer-logo">
 
-        <p class="pt-6 text-[14px]">
+        <p class="pt-6 text-[14px] " id="license">
           © 2023. Ideapeel. All rights reserved.
         </p>
 

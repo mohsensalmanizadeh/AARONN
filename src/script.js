@@ -89,3 +89,98 @@ getCards();
 import { renderFooter } from "./footer.js";
 const footer = document.querySelector("#footer");
 footer.innerHTML = renderFooter();
+
+// site settings api
+try{
+  const response = await fetch(    "http://127.0.0.1:8000/api/site-data/site-settings/"
+);
+ if (!response.ok){
+  throw new Error("Site Settings api error");
+ }
+ const data = await response.json();
+
+  console.log("Site Settings:", data);
+
+  if (data.logo){
+    const FooterLogo = document.querySelector(".footer-logo img");
+
+    if (FooterLogo){
+      FooterLogo.src = data.logo;
+    }
+  }
+
+  if (data.copyright_text){
+    const licenseText = document.querySelector("#license");
+
+    if (licenseText){
+      licenseText.textContent = data.copyright_text;
+    }
+  }
+
+
+   if (data.email){
+      const FooterEmail = document.querySelector("#footer-email");
+      
+      if (FooterEmail){
+        FooterEmail.href = `mailto:${data.email}`;
+        FooterEmail.textContent = data.email;
+      }
+    }
+
+
+    if (data.address){
+      const Address = document.querySelector(".Address");
+
+      if (Address){
+        Address.textContent = data.address;
+      }
+    }
+
+
+    if (data.phone){
+      const PhoneNumber = document.querySelector(".phone-number");
+
+      if (PhoneNumber){
+        PhoneNumber.textContent = data.phone;
+      }
+    }
+
+
+}catch (error){
+  console.error("Site Settings:", error);
+}
+
+
+
+
+// social link api
+
+
+try{
+  const response = await fetch("http://127.0.0.1:8000/api/site-data/social-links/"
+);
+
+if (!response.ok){
+  throw new Error("social link api error");
+}
+
+const social = await response.json();
+console.log("Social link", social);
+
+social.results.forEach((item) =>{
+  const socialLink = document.querySelector(`.footer-social[data-social="${item.name}"]`);
+
+  if (socialLink){
+socialLink.href = item.url;
+
+const socialIcon = socialLink.querySelector("img");
+if (socialIcon){
+  socialIcon.src = item.icon;
+}
+  }
+});
+
+}catch (error){
+  console.error("Social link", error)
+}
+
