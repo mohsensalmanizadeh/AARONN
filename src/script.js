@@ -86,6 +86,148 @@ async function getCards() {
 }
 getCards();
 
+
+
+
+// get Cards of my works from API
+const API_URL = "http://127.0.0.1:8000/api/projects/";
+
+const projectsContainer = document.getElementById("projects-container");
+const loadMoreButton = document.getElementById("load-more");
+
+let projects = [];
+let currentPage = 0;
+
+const projectsPerPage = 8;
+
+
+async function getProject() {
+
+  try {
+
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log(data);
+
+    projects = data.results;
+
+    showProjects();
+
+  } catch (error) {
+
+    console.error("Error:", error);
+
+    if (projectsContainer) {
+      projectsContainer.innerHTML = `
+        <p class="col-span-full text-center">
+          Failed to load projects.
+        </p>
+      `;
+    }
+
+  }
+}
+
+
+function showProjects() {
+
+  const start = currentPage * projectsPerPage;
+  const end = start + projectsPerPage;
+
+  const currentProjects = projects.slice(start, end);
+
+
+  projectsContainer.innerHTML = "";
+
+
+  currentProjects.forEach((project, index) => {
+
+    const card = document.createElement("div");
+
+
+    const position = index % 8;
+
+
+  
+    const colSpan =
+      position === 3 || position === 4
+        ? "lg:col-span-3"
+        : "lg:col-span-2";
+
+
+
+    card.className = `
+      rounded-2xl
+      bg-[#757984]
+      overflow-hidden
+      lg:bg-transparent
+      ${colSpan}
+    `;
+
+
+
+    const worksHTML = project.works
+      .map(work => `<p>${work.title}</p>`)
+      .join("");
+
+
+    card.innerHTML = `
+      <img
+        src="${project.image}"
+        alt="${project.title}"
+        class="w-full h-auto block"
+      />
+
+      <div class="py-3 px-1 text-center font-['Syne']">
+
+        ${worksHTML}
+
+        <p class="font-bold text-[18px]">
+          ${project.title}
+        </p>
+
+        <p>
+          ${project.client}
+        </p>
+
+      </div>
+    `;
+   
+    projectsContainer.appendChild(card);
+
+  });
+
+
+  if (end >= projects.length) {
+
+    loadMoreButton.style.display = "none";
+  } else {
+    loadMoreButton.style.display = "block";
+  }
+
+}
+
+
+
+loadMoreButton.addEventListener("click", () => {
+
+  currentPage++;
+
+  showProjects();
+
+});
+getProject();
+
+
+
+
+
 // render footer
 import { renderFooter } from "./footer.js";
 const footer = document.querySelector("#footer");

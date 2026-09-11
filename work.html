@@ -1,180 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Document</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+  <title>Document</title>
 
-    <link rel="stylesheet" href="./src/output.css" />
-  </head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <body
-    class="bg-[#1A1A1A] overflow-x-hidden text-white min-h-screen flex flex-col"
-  >
-    <main class="flex-1 mt-20 w-[95%] mx-auto">
-      <!-- Title -->
-      <section class="w-full px-4 pt-8">
-        <h2 class="font-bold text-3xl md:text-[40px] font-['Syne']">
-          My works
-        </h2>
+  <link rel="stylesheet" href="./src/output.css" />
+</head>
 
-        <p class="text-[#949494] text-[14px] mt-3.5 font-['Syne']">
-          Showcase About Works
-        </p>
-      </section>
+<body class="bg-[#1A1A1A] overflow-x-hidden text-white min-h-screen flex flex-col">
+  <main class="flex-1 mt-20 w-[95%] mx-auto">
+    <!-- Title -->
+    <section class="w-full px-4 pt-8">
+      <h2 class="font-bold text-3xl md:text-[40px] font-['Syne']">
+        My works
+      </h2>
 
-      <!-- Works -->
-      <section class="pt-10 pb-12 px-4 w-full">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-          <!-- card 1 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (Orvillebury).png"
-              alt="BLUE Orvillebury"
-              class="w-full h-auto block"
-            />
+      <p class="text-[#949494] text-[14px] mt-3.5 font-['Syne']">
+        Showcase About Works
+      </p>
+    </section>
 
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>BLUE</p>
-              <p class="font-bold text-[18px]">Orvillebury</p>
-            </div>
-          </div>
+    <!-- Works -->
+    <section class="pt-10 pb-12 px-4 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6" id="projects-container">
 
-          <!-- card 2 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (West Lavada).png"
-              alt="GREEN West Lavada"
-              class="w-full h-auto block"
-            />
+      </div>
 
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>GREEN</p>
-              <p class="font-bold text-[18px]">West Lavada</p>
-            </div>
-          </div>
+      <!-- Load More -->
+      <div class="flex justify-center mt-8">
+        <button class="px-8 py-4 rounded-[32.5px] border border-[#FF9142] text-[#FF9142] font-['Syne']" id="load-more">
+          Load More Works
+        </button>
+      </div>
+    </section>
+  </main>
 
-          <!-- card 3 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (Rempelshire).png"
-              alt="AQUA Rempelshire"
-              class="w-full h-auto block"
-            />
 
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>AQUA</p>
-              <p class="font-bold text-[18px]">Rempelshire</p>
-            </div>
-          </div>
 
-          <!-- card 4 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-3"
-          >
-            <img
-              src="./public/image/Container.png"
-              alt="LIME Delfinaland"
-              class="w-full h-auto block"
-            />
+  <footer id="footer"></footer>
 
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>LIME</p>
-              <p class="font-bold text-[18px]">Delfinaland</p>
-            </div>
-          </div>
+  <script type="module" src="./src/script.js" defer></script>
+</body>
 
-          <!-- card 5 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-3"
-          >
-            <img
-              src="./public/image/Image (Buckridgeburgh).png"
-              alt="FUCHSIA Buckridgeburgh"
-              class="w-full h-auto block"
-            />
-
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>FUCHSIA</p>
-              <p class="font-bold text-[18px]">Buckridgeburgh</p>
-            </div>
-          </div>
-
-          <!-- card 6 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (Pfefferstad).png"
-              alt="BLACK Pfefferstad"
-              class="w-full h-auto block"
-            />
-
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>BLACK</p>
-              <p class="font-bold text-[18px]">Pfefferstad</p>
-            </div>
-          </div>
-
-          <!-- card 7 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (South Adrienne).png"
-              alt="PURPLE South Adrienne"
-              class="w-full h-auto block"
-            />
-
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>PURPLE</p>
-              <p class="font-bold text-[18px]">South Adrienne</p>
-            </div>
-          </div>
-
-          <!-- card 8 -->
-          <div
-            class="rounded-2xl bg-[#757984] overflow-hidden lg:bg-transparent lg:col-span-2"
-          >
-            <img
-              src="./public/image/Image (Lake Trevor).png"
-              alt="MAROON Lake Trevor"
-              class="w-full h-auto block"
-            />
-
-            <div class="py-3 px-1 text-center font-['Syne']">
-              <p>MAROON</p>
-              <p class="font-bold text-[18px]">Lake Trevor</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Load More -->
-        <div class="flex justify-center mt-8">
-          <button
-            class="px-8 py-4 rounded-[32.5px] border border-[#FF9142] text-[#FF9142] font-['Syne']"
-          >
-            Load More Works
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <script type="module" src="./src/script.js"></script>
-  </body>
 </html>
