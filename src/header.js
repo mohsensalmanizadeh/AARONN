@@ -13,11 +13,13 @@ export function createHeader(){
       >
 
         <div id="logo">
+        <a href="./index.html">
           <img
           id="logo-img"
             src="./public/image/Brand-logo.png"
             alt="Logo"
           />
+        </a>
         </div>
 
         <button
@@ -45,7 +47,7 @@ export function createHeader(){
           <li
             class="border-y border-white/5 p-4 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0 md:pb-0"
           >
-            <a href="#" class="font-rubik">
+            <a href="./index.html" class="font-rubik">
               HOME
             </a>
           </li>
@@ -61,7 +63,7 @@ export function createHeader(){
           <li
             class="border-b border-white/5 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0"
           >
-            <a href="#" class="px-4 font-rubik md:p-0">
+            <a href="./work.html" class="px-4 font-rubik md:p-0">
               MY WORKS
             </a>
           </li>
