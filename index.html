@@ -6,10 +6,7 @@
     <title>AARONN</title>
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      href="node_modules/@fortawesome/fontawesome-free/css/all.min.css"
     />
     <link rel="stylesheet" href="./src/output.css" />
   </head>
@@ -25,7 +22,7 @@
           <div class="relative overflow-visible">
             <h1
               id="owener-name"
-              class="relative z-10 w-[288px] text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-[704px] sm:text-[46px] md:text-[56px] lg:w-[900px] lg:text-[64px] xl:w-[1100px] xl:text-[72px]"
+              class="relative z-10 w-72 text-center font-['Syne'] text-[28px] font-bold leading-[1.2] tracking-[-0.56px] text-white sm:w-176 sm:text-[46px] md:text-[56px] lg:w-225 lg:text-[64px] xl:w-275 xl:text-[72px]"
             >
               <span id="profession" class="lg:hidden">
                 Adaptive Logo <br />
@@ -40,7 +37,7 @@
                   <img
                     src="./public/image/Vector 8.svg"
                     alt=""
-                    class="absolute left-1/2 top-1/2 z-[-1] h-[273px] w-[517px] -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] scale-[2.5] object-contain"
+                    class="absolute left-1/2 top-1/2 z-[-1] h-68.75 w-129.9 -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] scale-[2.5] object-contain"
                   />
                   Design
                 </span>
@@ -53,10 +50,12 @@
           </div>
 
           <button
-            class="flex h-[49px] w-[208px] items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 sm:text-base md:px-10"
+            class="flex h-12.25 w-52 items-center justify-center gap-3 rounded-full bg-orange-400 px-6 text-sm font-bold tracking-wider text-white transition hover:bg-orange-500 sm:w-auto sm:px-8 sm:text-base md:px-10"
           >
-            <span>EXPLORE WORKS</span>
-            <span class="text-xl sm:text-2xl">→</span>
+            <a href="./work.html">
+              EXPLORE WORKS
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
           </button>
         </div>
       </section>
@@ -66,12 +65,12 @@
       >
         <div class="mb-20 basis-1/2 px-4">
           <div
-            class="relative mx-auto w-full max-w-[700px] overflow-hidden lg:overflow-visible"
+            class="relative mx-auto w-full max-w-175 overflow-hidden lg:overflow-visible"
           >
             <img
               src="./public/image/userimage.png"
               alt="userimage"
-              class="block h-[300px] w-full h-auto lg:w-[1200px]"
+              class="block h-75 w-full lg:w-300 lg:h-160"
             />
 
             <img
@@ -83,7 +82,7 @@
             <img
               src="./public/image/Shape1.png"
               alt="Shape"
-              class="absolute -bottom-12 -right-3 h-auto w-12 lg:-bottom-0 lg:-left-5 xl:bottom-7"
+              class="absolute -bottom-12 -right-3 h-auto w-12 lg:bottom-0 lg:-left-5 xl:bottom-7"
             />
           </div>
         </div>
@@ -91,23 +90,28 @@
         <div class="basis-1/2 px-4 pb-10 text-white xlarg:px-10">
           <h2
             id="about"
-            class="mb-4 font-syne text-[22px] font-bold md:mb-6 md:text-[34px] lg:text-[44px] lg:leading-[50px]"
+            class="mb-4 font-syne text-[22px] font-bold md:mb-6 md:text-[34px] lg:text-[44px] lg:leading-12.5"
           >
             Let's get know about me closer
           </h2>
 
           <p
             id="description"
-            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#A8A8A8] md:mb-8 md:text-[15.36px] md:leading-[25px] lg:mb-20 lg:text-[18px] lg:leading-[30px] 2xl:w-150"
+            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#A8A8A8] md:mb-8 md:text-[15.36px] md:leading-6.25 lg:mb-20 lg:text-[18px] lg:leading-7.5 2xl:w-150"
           >
             Aaronn is a New York-based visual designer focusing on branding and
             visual identity. Her portfolio showcases her wide range of work,
             spanning books, posters and web design.
           </p>
 
-          <a href="#" class="bg-brand rounded-full px-6.75 py-3.75">
-            Discover More About Me
-          </a>
+          <button>
+            <a
+              href="#"
+              class="bg-brand rounded-full px-6.75 py-3.75 font-rubik"
+            >
+              Discover More About Me
+            </a>
+          </button>
         </div>
       </section>
 
@@ -118,7 +122,7 @@
           <img
             src="./public/image/Vector 7.svg"
             alt=""
-            class="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 opacity-70 lg:h-[400px] lg:w-[400px]"
+            class="pointer-events-none absolute left-1/2 top-1/2 h-75 w-75 -translate-x-1/2 -translate-y-1/2 opacity-70 lg:h-100 lg:w-100"
           />
 
           <h2
@@ -155,7 +159,7 @@
 
           <p
             id="text"
-            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#949494] md:text-[15.36px] md:leading-[25px] lg:text-[18px]"
+            class="mb-6 font-rubik text-[14px] leading-[22.8px] text-[#949494] md:text-[15.36px] md:leading-6.25 lg:text-[18px]"
           >
             “Aaronn was fantastic to work with from start to finish. We were
             looking for a simple, stand-out logo and he delivered. I tried
