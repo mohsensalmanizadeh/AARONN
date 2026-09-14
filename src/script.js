@@ -50,7 +50,7 @@ async function getCards() {
       .map(
         (project) =>
           `<div class="group w-full min-w-0">
-           <div class="overflow-hidden rounded-[20px] acpect-square">
+           <div class="overflow-hidden rounded-[20px] aspect-square">
             <img
               src="${project.image}"
               alt="${project.title}"
@@ -62,7 +62,7 @@ async function getCards() {
               ${project.title}
             </h3>
 
-            <div class="mt-3 w-full h-[2px] bg-orange-500"</div>
+            <div class="mt-3 w-full h-[2px] bg-orange-500"></div>
           </div>
 
           <div class="mt-4 space-y-2 text-gray-400 text-sm">
@@ -86,9 +86,6 @@ async function getCards() {
 }
 getCards();
 
-
-
-
 // get Cards of my works from API
 const API_URL = "http://127.0.0.1:8000/api/projects/";
 
@@ -100,11 +97,8 @@ let currentPage = 0;
 
 const projectsPerPage = 8;
 
-
 async function getProject() {
-
   try {
-
     const response = await fetch(API_URL);
 
     if (!response.ok) {
@@ -118,9 +112,7 @@ async function getProject() {
     projects = data.results;
 
     showProjects();
-
   } catch (error) {
-
     console.error("Error:", error);
 
     if (projectsContainer) {
@@ -130,37 +122,24 @@ async function getProject() {
         </p>
       `;
     }
-
   }
 }
 
-
 function showProjects() {
-
   const start = currentPage * projectsPerPage;
   const end = start + projectsPerPage;
 
   const currentProjects = projects.slice(start, end);
 
-
   projectsContainer.innerHTML = "";
 
-
   currentProjects.forEach((project, index) => {
-
     const card = document.createElement("div");
-
 
     const position = index % 8;
 
-
-  
     const colSpan =
-      position === 3 || position === 4
-        ? "lg:col-span-3"
-        : "lg:col-span-2";
-
-
+      position === 3 || position === 4 ? "lg:col-span-3" : "lg:col-span-2";
 
     card.className = `
       rounded-2xl
@@ -170,12 +149,9 @@ function showProjects() {
       ${colSpan}
     `;
 
-
-
     const worksHTML = project.works
-      .map(work => `<p>${work.title}</p>`)
+      .map((work) => `<p>${work.title}</p>`)
       .join("");
-
 
     card.innerHTML = `
       <img
@@ -198,38 +174,29 @@ function showProjects() {
 
       </div>
     `;
-   
-    projectsContainer.appendChild(card);
 
+    projectsContainer.appendChild(card);
   });
 
-
   if (end >= projects.length) {
-
     loadMoreButton.style.display = "none";
   } else {
     loadMoreButton.style.display = "block";
   }
-
 }
 
+if (loadMoreButton) {
+  loadMoreButton.addEventListener("click", () => {
+    currentPage++;
 
-
-loadMoreButton.addEventListener("click", () => {
-
-  currentPage++;
-
-  showProjects();
-
-});
+    showProjects();
+  });
+}
 getProject();
-
-
-
-
 
 // render footer
 import { renderFooter } from "./footer.js";
+import { createButton } from "./components/button.js";
 const footer = document.querySelector("#footer");
 footer.innerHTML = renderFooter();
 
@@ -319,4 +286,41 @@ try {
   });
 } catch (error) {
   console.error("Social link", error);
+}
+
+// components
+const exploreWorksButton = document.querySelector("#explore-works-button");
+if (exploreWorksButton) {
+  exploreWorksButton.innerHTML = createButton({
+    text: "EXPLORE WORKS",
+    href: "./work.html",
+    variant: "primary",
+    icon: true,
+  });
+}
+
+const aboutButton = document.querySelector("#about-button");
+if (aboutButton) {
+  aboutButton.innerHTML = createButton({
+    text: "Discover More About Me",
+    href: "#",
+    variant: "primary",
+  });
+}
+
+const exploreMoreButton = document.querySelector("#explore-more-button");
+if (exploreMoreButton) {
+  exploreMoreButton.innerHTML = createButton({
+    text: "Explore More",
+    variant: "outline",
+  });
+}
+
+const loadMoreCentainer = document.querySelector("#load-more-container");
+if (loadMoreCentainer) {
+  loadMoreCentainer.innerHTML = createButton({
+    text: "Load More Works",
+    variant: "outline",
+    id: "load-more",
+  });
 }
