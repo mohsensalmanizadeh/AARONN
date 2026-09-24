@@ -26,7 +26,7 @@ export function renderFooter() {
             <img
               src="./public/image/Brand-logo.png"
               alt="Logo"
-              class="w-[150px] h-[42px]"
+              class="w-25 h-10"
             />
           </div>
 

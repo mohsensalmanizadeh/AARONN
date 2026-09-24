@@ -1,4 +1,4 @@
-console.log("SCRIPT WORKING");
+
 
 // mobileMenu and Header
 import { createHeader, initHeaderMenu } from "./header.js";
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const data = await response.json();
-    console.log(data);
+    
 
     if (data.logo) {
       const logo = document.querySelector("#logo img");
@@ -38,7 +38,7 @@ async function getCards() {
     }
 
     const data = await res.json();
-    console.log(data);
+
 
     const projects = [...data.results].sort((a, b) => {
       const order = [1, 2, 3, 4];
@@ -80,7 +80,7 @@ async function getCards() {
       )
       .join("");
   } catch (err) {
-    console.log(err);
+  
     container.innerHTML = `<p> API error </p>`;
   }
 }
@@ -107,7 +107,7 @@ async function getProject() {
 
     const data = await response.json();
 
-    console.log(data);
+
 
     projects = data.results;
 
@@ -210,7 +210,7 @@ try {
   }
   const data = await response.json();
 
-  console.log("Site Settings:", data);
+
 
   if (data.logo) {
     const FooterLogo = document.querySelector(".footer-logo img");
@@ -268,7 +268,7 @@ try {
   }
 
   const social = await response.json();
-  console.log("Social link", social);
+  
 
   social.results.forEach((item) => {
     const socialLink = document.querySelector(
