@@ -11,11 +11,9 @@
     --color-orange-400: oklch(75% 0.183 55.934);
     --color-orange-500: oklch(70.5% 0.213 47.604);
     --color-gray-400: oklch(70.7% 0.022 261.325);
-    --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
-    --text-xs: 0.75rem;
-    --text-xs--line-height: calc(1 / 0.75);
+    --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-base: 1rem;
@@ -255,6 +253,12 @@
   .z-\[-1\] {
     z-index: -1;
   }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .col-span-3 {
+    grid-column: span 3 / span 3;
+  }
   .col-span-full {
     grid-column: 1 / -1;
   }
@@ -345,17 +349,14 @@
   .inline-block {
     display: inline-block;
   }
+  .inline-flex {
+    display: inline-flex;
+  }
   .table {
     display: table;
   }
-  .h-\[2px\] {
-    height: 2px;
-  }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
-  }
-  .h-12\.25 {
-    height: calc(var(--spacing) * 12.25);
+  .aspect-square {
+    aspect-ratio: 1 / 1;
   }
   .h-68 {
     height: calc(var(--spacing) * 68);
@@ -365,6 +366,9 @@
   }
   .h-75 {
     height: calc(var(--spacing) * 75);
+  }
+  .h-\[2px\] {
+    height: 2px;
   }
   .h-\[42px\] {
     height: 42px;
@@ -390,8 +394,11 @@
   .w-30 {
     width: calc(var(--spacing) * 30);
   }
-  .w-\[90\%\] {
-    width: 90%;
+  .w-72 {
+    width: calc(var(--spacing) * 72);
+  }
+  .w-75 {
+    width: calc(var(--spacing) * 75);
   }
   .w-\[95\%\] {
     width: 95%;
@@ -402,8 +409,11 @@
   .w-full {
     width: 100%;
   }
-  .max-w-\[700px\] {
-    max-width: 700px;
+  .max-w-7xl {
+    max-width: var(--container-7xl);
+  }
+  .max-w-175 {
+    max-width: calc(var(--spacing) * 175);
   }
   .min-w-0 {
     min-width: 0px;
@@ -441,6 +451,12 @@
   }
   .rotate-\[-8deg\] {
     rotate: -8deg;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
   }
   .resize {
     resize: both;
@@ -501,14 +517,8 @@
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
-  .rounded-4xl {
-    border-radius: var(--radius-4xl);
-  }
   .rounded-\[20px\] {
     border-radius: 20px;
-  }
-  .rounded-\[32\.5px\] {
-    border-radius: 32.5px;
   }
   .rounded-full {
     border-radius: calc(infinity * 1px);
@@ -529,8 +539,8 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
-  .border-\[\#FF9142\] {
-    border-color: #FF9142;
+  .border-brand {
+    border-color: var(--color-brand);
   }
   .border-gray-400 {
     border-color: var(--color-gray-400);
@@ -556,11 +566,8 @@
   .bg-brand {
     background-color: var(--color-brand);
   }
-  .bg-orange-400 {
-    background-color: var(--color-orange-400);
-  }
-  .bg-transparent {
-    background-color: transparent;
+  .bg-orange-500 {
+    background-color: var(--color-orange-500);
   }
   .object-contain {
     object-fit: contain;
@@ -580,20 +587,8 @@
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
   }
-  .px-6\.75 {
-    padding-inline: calc(var(--spacing) * 6.75);
-  }
-  .px-8 {
-    padding-inline: calc(var(--spacing) * 8);
-  }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
-  }
-  .py-3\.75 {
-    padding-block: calc(var(--spacing) * 3.75);
-  }
-  .py-4 {
-    padding-block: calc(var(--spacing) * 4);
   }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
@@ -698,10 +693,6 @@
     --tw-leading: 22.8px;
     line-height: 22.8px;
   }
-  .leading-none {
-    --tw-leading: 1;
-    line-height: 1;
-  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
@@ -722,10 +713,6 @@
     --tw-tracking: -0.56px;
     letter-spacing: -0.56px;
   }
-  .tracking-wider {
-    --tw-tracking: var(--tracking-wider);
-    letter-spacing: var(--tracking-wider);
-  }
   .whitespace-nowrap {
     white-space: nowrap;
   }
@@ -737,9 +724,6 @@
   }
   .text-\[\#A8A8A8\] {
     color: #A8A8A8;
-  }
-  .text-\[\#FF9142\] {
-    color: #FF9142;
   }
   .text-brand {
     color: var(--color-brand);
@@ -782,10 +766,6 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
-  .duration-300 {
-    --tw-duration: 300ms;
-    transition-duration: 300ms;
-  }
   .duration-500 {
     --tw-duration: 500ms;
     transition-duration: 500ms;
@@ -800,8 +780,8 @@
       --tw-scale-z: 105%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
-    .hover\:bg-\[\#FF9142\]:hover {
-      background-color: #FF9142;
+    .hover\:bg-brand:hover {
+      background-color: var(--color-brand);
     }
     .hover\:bg-orange-500:hover {
       background-color: var(--color-orange-500);
@@ -819,18 +799,8 @@
     .sm\:w-176 {
       width: calc(var(--spacing) * 176);
     }
-    .sm\:w-auto {
-      width: auto;
-    }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
-    }
-    .sm\:px-8 {
-      padding-inline: calc(var(--spacing) * 8);
-    }
-    .sm\:text-base {
-      font-size: var(--text-base);
-      line-height: var(--tw-leading, var(--text-base--line-height));
     }
     .sm\:text-\[46px\] {
       font-size: 46px;
@@ -842,9 +812,6 @@
     }
     .md\:static {
       position: static;
-    }
-    .md\:mt-5 {
-      margin-top: calc(var(--spacing) * 5);
     }
     .md\:mb-6 {
       margin-bottom: calc(var(--spacing) * 6);
@@ -920,17 +887,8 @@
     .md\:px-7 {
       padding-inline: calc(var(--spacing) * 7);
     }
-    .md\:px-8 {
-      padding-inline: calc(var(--spacing) * 8);
-    }
-    .md\:px-10 {
-      padding-inline: calc(var(--spacing) * 10);
-    }
     .md\:py-2 {
       padding-block: calc(var(--spacing) * 2);
-    }
-    .md\:py-4 {
-      padding-block: calc(var(--spacing) * 4);
     }
     .md\:pt-16 {
       padding-top: calc(var(--spacing) * 16);
@@ -954,10 +912,6 @@
     .md\:text-4xl {
       font-size: var(--text-4xl);
       line-height: var(--tw-leading, var(--text-4xl--line-height));
-    }
-    .md\:text-base {
-      font-size: var(--text-base);
-      line-height: var(--tw-leading, var(--text-base--line-height));
     }
     .md\:text-\[15\.36px\] {
       font-size: 15.36px;
@@ -1018,9 +972,6 @@
     .lg\:mt-0 {
       margin-top: 0px;
     }
-    .lg\:mt-6 {
-      margin-top: calc(var(--spacing) * 6);
-    }
     .lg\:mb-20 {
       margin-bottom: calc(var(--spacing) * 20);
     }
@@ -1036,17 +987,8 @@
     .lg\:inline {
       display: inline;
     }
-    .lg\:h-96 {
-      height: calc(var(--spacing) * 96);
-    }
     .lg\:h-100 {
       height: calc(var(--spacing) * 100);
-    }
-    .lg\:h-120 {
-      height: calc(var(--spacing) * 120);
-    }
-    .lg\:h-140 {
-      height: calc(var(--spacing) * 140);
     }
     .lg\:h-160 {
       height: calc(var(--spacing) * 160);
@@ -1099,17 +1041,11 @@
     .lg\:bg-transparent {
       background-color: transparent;
     }
-    .lg\:px-6 {
-      padding-inline: calc(var(--spacing) * 6);
-    }
     .lg\:px-8\.75 {
       padding-inline: calc(var(--spacing) * 8.75);
     }
     .lg\:px-16 {
       padding-inline: calc(var(--spacing) * 16);
-    }
-    .lg\:py-2\.5 {
-      padding-block: calc(var(--spacing) * 2.5);
     }
     .lg\:py-3\.75 {
       padding-block: calc(var(--spacing) * 3.75);
@@ -1119,10 +1055,6 @@
     }
     .lg\:pb-16 {
       padding-bottom: calc(var(--spacing) * 16);
-    }
-    .lg\:text-sm {
-      font-size: var(--text-sm);
-      line-height: var(--tw-leading, var(--text-sm--line-height));
     }
     .lg\:text-\[18px\] {
       font-size: 18px;
@@ -1234,6 +1166,26 @@
   inherits: false;
   initial-value: 0;
 }
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
@@ -1339,6 +1291,11 @@
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-leading: initial;
