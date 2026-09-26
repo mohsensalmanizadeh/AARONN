@@ -45,15 +45,29 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: arimo;
+  src: url("../public/font/arimo/Arimo-Regular.ttf") format("TrueType");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter;
+  src: url("../public/font/Inter/Inter_24pt-Bold.ttf") format("TrueType");
+  font-weight: bold;
+  font-style: normal;
+}
+
 @theme {
   --breakpoint-sl: 320px;
   --breakpoint-xlarg: 510px;
   --breakpoint-1xl: 1400px;
-
+  --font-inter: inter;
+  --font-arimo: arimo;
   --font-syne: "syne", sans-serif;
   --font-rubik: "rubik", sans-serif;
-
-  --color-brand: #ff9143;
+  --text-small: 15px --color-brand: #ff9143;
 
   --color-secendery-900: #231919;
   --color-secendery-800: #30282a;

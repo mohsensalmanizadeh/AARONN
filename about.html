@@ -13,7 +13,84 @@
   <body
     class="bg-[#1A1A1A] overflow-x-hidden text-white min-h-screen flex flex-col"
   >
-    <main></main>
+    <main class="w-[95%] mx-auto flex-1 py-30">
+      <!-- Title -->
+      <section class="relative text-white pb-6 border-b border-[#949494]">
+        <h2 class="font-bold font-syne text-3xl pb-2 md:text-5xl lg:text-7xl">
+          About Me
+        </h2>
+        <p
+          class="font-medium text-sm font-rubik text-[#949494] md:text-base lg:text-lg"
+        >
+          Little Brief About Myself
+        </p>
+        <img
+          src="./public/image/vector.png"
+          alt=""
+          class="absolute -top-14 -left-12 hidden lg:block w-129.285 h-120"
+        />
+      </section>
+
+      <!--  Section Comment -->
+      <section class="pt-10 lg:flex lg:gap-10">
+        <h2
+          class="font-syne font-bold text-3xl text-white mb-8 md:text-4xl lg:text-7xl lg:basis-1/2"
+        >
+          My mission is to make design easier.
+        </h2>
+        <p
+          class="font-arimo text-sm text-[#949494] leading-9.75 md:text-small lg:basis-1/2 lg:text-xl"
+        >
+          Create custom Designs with AARONN that converts more visitors than any
+          website. With lots of unique design, you can easily select a logo
+          without hassle. Create custom landing logos with AARONN that converts
+          more visitors than any website. With lots of revisions, you can easily
+          build a logo without problem.
+        </p>
+      </section>
+
+      <!-- Section Image -->
+      <section
+        class="relative flex flex-col gap-6 md:flex-row justify-center items-center pt-10"
+      >
+        <img
+          src="./public/image/Shape1.png"
+          alt="Shape"
+          class="hidden md:block md:w-13 md:h-44 absolute left-0 top-10"
+        />
+        <img
+          src="./public/image/userimage.png"
+          alt="User"
+          class="w-full h-auto md:w-[30%] md:h-[clamp(250px,30vw,600px)] object-cover rounded-2xl xl:w-[30%]"
+        />
+        <img
+          src="./public/image/userimage2.png"
+          alt="User"
+          class="w-full h-auto md:w-[50%] md:h-[clamp(250px,30vw,600px)] object-cover rounded-2xl xl:w-[55%]"
+        />
+        <img
+          src="./public/image/Shape1.png"
+          alt="Shape"
+          class="hidden md:block md:w-13 md:h-44 absolute right-0 bottom-0"
+        />
+      </section>
+
+      <!--  Section Social -->
+
+      <section class="pt-10">
+        <h2
+          class="font-bold font-syne text-2xl text-white md:text-3xl lg:text-5xl"
+        >
+          Follow me on:
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 xl:gap-0 pt-8">
+          <a href="#" class="text-[#949494] text-lg font-inter">Dribble</a>
+          <a href="#" class="text-[#949494] text-lg font-inter">Twitter</a>
+          <a href="#" class="text-[#949494] text-lg font-inter">Facebook</a>
+          <a href="#" class="text-[#949494] text-lg font-inter">Instagram</a>
+        </div>
+      </section>
+    </main>
     <!-- Footer -->
     <footer id="footer"></footer>
     <script type="module" src="./src/script.js"></script>
