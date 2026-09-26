@@ -55,7 +55,7 @@ export function createHeader(){
           <li
             class="border-b border-white/5 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0"
           >
-            <a href="#" class="px-4 font-rubik md:p-0">
+            <a href="./about.html" class="px-4 font-rubik md:p-0">
               ABOUT ME
             </a>
           </li>
@@ -69,7 +69,8 @@ export function createHeader(){
           </li>
 
           <li
-            class="border-b border-white/5 pb-5 text-[#8D8D8D] font-bold md:border md:border-Greyscale-400 md:bg-[#030304] md:p-0 md:py-2 md:px-5 md:rounded-full md:text-white lg:px-8.75 lg:py-3.75"
+           class="border-b border-white/5 pb-4 text-[#8D8D8D] font-bold md:border-none md:p-0"
+            // class="border-b border-white/5 pb-5 text-[#8D8D8D] font-bold md:border md:border-Greyscale-400 md:bg-[#030304] md:p-0 md:py-2 md:px-5 md:rounded-full md:text-white lg:px-8.75 lg:py-3.75"
           >
             <a href="#" class="px-4 font-rubik md:px-0">
               CONTACT

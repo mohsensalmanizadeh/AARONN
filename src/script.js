@@ -27,6 +27,52 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
+
+
+// styles of active links of every pages
+
+document.addEventListener("DOMContentLoaded" , () =>{
+  const everyPages = 
+  window.location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll("ul li a").forEach((link) => {
+
+  const href = link.getAttribute("href");
+
+  if (!href || href === "#") return;
+
+  const linkPages = href.split("/").pop();
+  const li = link.parentElement;
+
+  if (linkPages === everyPages){
+    li.className= "";
+    li.classList.add(
+
+      "border-b",
+        "border-white/5",
+        "pb-5",
+        "text-[#8D8D8D]",
+        "font-bold",
+        "md:border",
+        "md:border-Greyscale-400",
+        "md:bg-[#030304]",
+        "md:p-0",
+        "md:py-2",
+        "md:px-5",
+        "md:rounded-full",
+        "md:text-white",
+        "lg:px-8.75",
+        "lg:py-3.75"
+    );
+  }
+
+  
+
+ 
+});
+
+});
+
 // get cards with api
 const container = document.querySelector(".cards-container");
 async function getCards() {
@@ -87,14 +133,14 @@ async function getCards() {
 getCards();
 
 // get Cards of my works from API
-const API_URL = "http://127.0.0.1:8000/api/projects/";
+
+const API_URL = "http://127.0.0.1:8000/api/projects/ ";
 
 const projectsContainer = document.getElementById("projects-container");
 const loadMoreButton = document.getElementById("load-more");
 
 let projects = [];
 let currentPage = 0;
-
 const projectsPerPage = 8;
 
 async function getProject() {
@@ -107,11 +153,12 @@ async function getProject() {
 
     const data = await response.json();
 
+    console.log("API DATA:", data);
 
-
-    projects = data.results;
+    projects = data.results || [];
 
     showProjects();
+
   } catch (error) {
     console.error("Error:", error);
 
@@ -126,6 +173,11 @@ async function getProject() {
 }
 
 function showProjects() {
+  if (!projectsContainer) {
+    console.error("projects-container پیدا نشد");
+    return;
+  }
+
   const start = currentPage * projectsPerPage;
   const end = start + projectsPerPage;
 
@@ -139,7 +191,9 @@ function showProjects() {
     const position = index % 8;
 
     const colSpan =
-      position === 3 || position === 4 ? "lg:col-span-3" : "lg:col-span-2";
+      position === 3 || position === 4
+        ? "lg:col-span-3"
+        : "lg:col-span-2";
 
     card.className = `
       rounded-2xl
@@ -149,27 +203,21 @@ function showProjects() {
       ${colSpan}
     `;
 
-    const worksHTML = project.works
-      .map((work) => `<p>${work.title}</p>`)
-      .join("");
-
     card.innerHTML = `
       <img
-        src="${project.image}"
-        alt="${project.title}"
+        src="${project.image || ""}"
+        alt="${project.title || ""}"
         class="w-full h-auto block"
       />
 
       <div class="py-3 px-1 text-center font-['Syne']">
 
-        ${worksHTML}
-
         <p class="font-bold text-[18px]">
-          ${project.title}
+          ${project.title || ""}
         </p>
 
         <p>
-          ${project.client}
+          ${project.client || ""}
         </p>
 
       </div>
@@ -178,20 +226,23 @@ function showProjects() {
     projectsContainer.appendChild(card);
   });
 
-  if (end >= projects.length) {
-    loadMoreButton.style.display = "none";
-  } else {
-    loadMoreButton.style.display = "block";
+  // Load More
+  if (loadMoreButton) {
+    if (end >= projects.length) {
+      loadMoreButton.style.display = "none";
+    } else {
+      loadMoreButton.style.display = "block";
+    }
   }
 }
 
 if (loadMoreButton) {
   loadMoreButton.addEventListener("click", () => {
     currentPage++;
-
     showProjects();
   });
 }
+
 getProject();
 
 // render footer
@@ -324,3 +375,8 @@ if (loadMoreCentainer) {
     id: "load-more",
   });
 }
+
+
+
+
+
