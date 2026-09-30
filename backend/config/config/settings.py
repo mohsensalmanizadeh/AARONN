@@ -43,7 +43,9 @@ INSTALLED_APPS = [
     'account_module',
     'projects',
     'corsheaders',
-    'home'
+    'home',
+    'about'
+
 ]
 
 MIDDLEWARE = [

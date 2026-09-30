@@ -19,6 +19,8 @@ urlpatterns = [
     path("api/account/", include("account_module.urls")),
 
     path("api/projects/", include("projects.urls")),
+
+    path('api/about/', include('about.urls')),
 ]
 
 
